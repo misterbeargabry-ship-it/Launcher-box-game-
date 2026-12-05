@@ -2,96 +2,153 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080b16">
-  <meta name="description" content="GAMEBOX PC — launcher Windows per organizzare giochi PC, APK e download in un'unica libreria.">
-  <title>GAMEBOX PC — La tua libreria di gioco</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="GAMEBOX - la tua raccolta di giochi e strumenti gaming per PC.">
+  <title>GAMEBOX | Gaming Hub</title>
   <style>
-    :root{color-scheme:dark;--bg:#080b16;--panel:#11182a;--muted:#9ba8c4;--text:#f5f7ff;--blue:#42a5ff;--violet:#9365ff;--line:#26314d}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(ellipse at 80% 0%,#29205b 0,transparent 36%),radial-gradient(ellipse at 5% 25%,#0d3760 0,transparent 32%),var(--bg);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--text);line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:#080b16dc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
-    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:950;letter-spacing:.12em;font-size:1.15rem}.brand span{color:var(--blue);text-shadow:0 0 18px #42a5ff88}
-    .links{display:flex;gap:24px;color:var(--muted);font-size:.94rem}.links a:hover{color:white}
-    .hero{padding:88px 0 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-    .eyebrow{color:#9acfff;text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:800}
-    h1{font-size:clamp(2.7rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;margin:16px 0 22px}
-    h1 span{background:linear-gradient(100deg,#fff 5%,#6ec5ff 45%,#a98aff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{color:#b9c5dc;max-width:620px;font-size:1.1rem}
-    .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;font-weight:800;border:1px solid var(--line);transition:.2s}
-    .primary{background:linear-gradient(110deg,#168ce8,#7754e8);border:0;box-shadow:0 12px 34px #397cff35}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-    .secondary{background:#ffffff08}
-    .visual{border:1px solid #7899ff44;border-radius:26px;padding:18px;background:linear-gradient(145deg,#1a2544dd,#0b1020ee);box-shadow:0 25px 80px #0008,0 0 55px #536dff22}
-    .screen{border:1px solid #ffffff20;border-radius:17px;overflow:hidden;background:#090e1b}
-    .screenbar{height:34px;background:#151d32;display:flex;align-items:center;gap:6px;padding:0 12px}.dot{width:7px;height:7px;border-radius:50%;background:#66799c}
-    .mock{padding:22px}.mock small{color:#9eb0d2;letter-spacing:.14em}.mock h3{margin:5px 0 16px;font-size:1.45rem}
-    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{height:112px;border-radius:12px;padding:10px;display:flex;align-items:end;font-weight:850;font-size:.85rem;background:linear-gradient(145deg,#1679a7,#17274b 60%,#683c9e)}.tile:nth-child(2){background:linear-gradient(145deg,#d06b35,#57274e 65%,#171b37)}.tile:nth-child(3){background:linear-gradient(145deg,#398b77,#17334d 60%,#26306d)}
-    section{padding:64px 0}.section-title{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 12px;letter-spacing:-.035em}.sub{color:var(--muted);max-width:700px;margin:0 0 28px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#121b30dd,#0d1323dd)}.ico{font-size:1.6rem}.card h3{margin:8px 0}.card p{margin:0;color:var(--muted);font-size:.95rem}
-    .notice{border:1px solid #4c5d86;background:#111a2d;border-radius:16px;padding:18px 20px;color:#c5d0e5}
-    .download{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px;border:1px solid #5378ce66;border-radius:22px;background:linear-gradient(110deg,#122b49,#20183f)}
-    .download p{color:#c0cbe0;margin-bottom:0}.download .btn{white-space:nowrap}
-    footer{border-top:1px solid #ffffff14;padding:28px 0;color:#8e9bb6;font-size:.88rem}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:62px}.visual{max-width:560px}.grid{grid-template-columns:1fr}.links{gap:12px;font-size:.82rem}.download{align-items:flex-start;flex-direction:column}nav{height:62px}}
-    @media(max-width:430px){.links a:nth-child(2){display:none}.tiles{gap:7px}.tile{height:90px;font-size:.75rem}.mock{padding:14px}}
+    :root {
+      color-scheme: dark;
+      --bg: #080b14;
+      --panel: #111827;
+      --panel2: #0d1422;
+      --text: #f4f7ff;
+      --muted: #a7b2c7;
+      --blue: #39a7ff;
+      --cyan: #45f0d0;
+      --line: rgba(255,255,255,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 75% 5%, rgba(35,125,255,.18), transparent 35%),
+        radial-gradient(ellipse at 10% 35%, rgba(69,240,208,.08), transparent 30%),
+        var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(8,11,20,.78); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(14px); }
+    .nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:1.5px; font-size:1.15rem; }
+    .brand-mark { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue),var(--cyan)); color:#06101a; font-weight:1000; }
+    nav { display:flex; gap:24px; color:var(--muted); font-size:.94rem; }
+    nav a:hover { color:var(--text); }
+    .hero { padding:92px 0 76px; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:48px; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; font-weight:800; letter-spacing:2px; font-size:.78rem; }
+    h1 { font-size:clamp(2.7rem,7vw,5.3rem); line-height:.98; letter-spacing:-3px; margin:16px 0 22px; }
+    h1 span { background:linear-gradient(90deg,var(--blue),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { color:var(--muted); max-width:620px; font-size:1.12rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; padding:13px 20px; border-radius:12px; font-weight:800; border:1px solid var(--line); transition:.2s; }
+    .btn-primary { background:linear-gradient(110deg,var(--blue),var(--cyan)); color:#06101a; border:0; }
+    .btn:hover { transform:translateY(-2px); }
+    .visual { min-height:310px; border:1px solid rgba(69,240,208,.22); border-radius:28px; background:linear-gradient(145deg,rgba(57,167,255,.17),rgba(17,24,39,.8) 55%,rgba(69,240,208,.08)); display:grid; place-items:center; position:relative; overflow:hidden; box-shadow:0 25px 90px rgba(0,0,0,.35); }
+    .visual:before,.visual:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.10); border-radius:50%; width:260px; height:260px; }
+    .visual:after { width:350px; height:350px; }
+    .console { z-index:1; text-align:center; }
+    .console-icon { font-size:6rem; filter:drop-shadow(0 10px 25px rgba(57,167,255,.4)); }
+    .console strong { display:block; font-size:1.6rem; letter-spacing:4px; }
+    section { padding:52px 0; }
+    .section-head { margin-bottom:25px; }
+    h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin:0 0 8px; letter-spacing:-1px; }
+    .sub { color:var(--muted); margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .card { padding:24px; border-radius:18px; border:1px solid var(--line); background:linear-gradient(160deg,rgba(17,24,39,.95),rgba(13,20,34,.85)); }
+    .card-icon { font-size:1.8rem; }
+    .card h3 { margin:12px 0 7px; }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    .download { padding:32px; border-radius:22px; border:1px solid rgba(57,167,255,.28); background:linear-gradient(120deg,rgba(57,167,255,.13),rgba(69,240,208,.06)); display:flex; align-items:center; justify-content:space-between; gap:25px; }
+    .download p { color:var(--muted); margin:5px 0 0; }
+    .notice { margin-top:15px; color:var(--muted); font-size:.86rem; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.88rem; }
+    @media (max-width:760px) {
+      .nav { min-height:64px; }
+      nav { gap:13px; font-size:.82rem; }
+      .hero { grid-template-columns:1fr; padding:65px 0 48px; gap:30px; }
+      .visual { min-height:230px; }
+      .cards { grid-template-columns:1fr; }
+      .download { align-items:flex-start; flex-direction:column; padding:25px; }
+    }
+    @media (max-width:420px) {
+      .wrap { width:min(100% - 28px,1120px); }
+      nav a:nth-child(2) { display:none; }
+      h1 { letter-spacing:-2px; }
+    }
   </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="brand" href="#">GAME<span>BOX</span></a>
-  <div class="links"><a href="#funzioni">Funzioni</a><a href="#compatibilita">Compatibilità</a><a href="#download">Download</a></div>
-</nav></div></header>
-<main>
-  <div class="wrap hero">
-    <div>
-      <div class="eyebrow">Il tuo spazio gaming su Windows</div>
-      <h1>Un'unica casa<br>per i tuoi <span>giochi.</span></h1>
-      <p class="lead">GAMEBOX PC è un launcher desktop pensato per organizzare la libreria, avviare giochi Windows e gestire strumenti e download da un'unica interfaccia.</p>
-      <div class="actions">
-        <a class="btn primary" href="#download">Scarica GAMEBOX</a>
-        <a class="btn secondary" href="#funzioni">Scopri le funzioni</a>
-      </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="GAMEBOX home"><span class="brand-mark">G</span> GAMEBOX</a>
+      <nav aria-label="Navigazione principale">
+        <a href="#funzioni">Funzioni</a>
+        <a href="#download">Download</a>
+        <a href="#info">Info</a>
+      </nav>
     </div>
-    <div class="visual" aria-label="Anteprima illustrativa dell'interfaccia">
-      <div class="screen"><div class="screenbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
-        <div class="mock"><small>GAMEBOX PC / HOME</small><h3>La tua libreria</h3>
-          <div class="tiles"><div class="tile">Giochi PC</div><div class="tile">Libreria</div><div class="tile">Download</div></div>
-          <p style="color:#8fa4c9;font-size:.8rem;margin:17px 0 0">Anteprima grafica dimostrativa</p>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Il tuo gaming hub</div>
+        <h1>IL TUO MONDO.<br><span>I TUOI GIOCHI.</span></h1>
+        <p class="lead">GAMEBOX è il punto di partenza per organizzare e avviare la tua raccolta di giochi PC da un'unica interfaccia.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download">Scopri il download</a>
+          <a class="btn" href="#funzioni">Esplora GAMEBOX</a>
         </div>
       </div>
+      <div class="visual" aria-label="Illustrazione stilizzata di una console">
+        <div class="console"><div class="console-icon">🎮</div><strong>GAMEBOX</strong><span style="color:#a7b2c7">PLAY • ORGANIZE • ENJOY</span></div>
+      </div>
     </div>
-  </div>
-  <section id="funzioni"><div class="wrap">
-    <h2 class="section-title">Tutto organizzato. Un solo launcher.</h2>
-    <p class="sub">Le funzioni descritte sono quelle documentate nel progetto GAMEBOX PC v2.0.</p>
-    <div class="grid">
-      <article class="card"><div class="ico">🎮</div><h3>Libreria giochi</h3><p>Organizza i giochi PC e avvia i relativi eseguibili Windows dalla tua raccolta.</p></article>
-      <article class="card"><div class="ico">📱</div><h3>Gestione APK</h3><p>Gestisce APK e avvio tramite un emulatore Android esterno collegato ad ADB. Non esegue APK nativamente.</p></article>
-      <article class="card"><div class="ico">⬇️</div><h3>Download</h3><p>Gestione dei download con avanzamento e verifica SHA-256 quando viene fornito un hash atteso.</p></article>
-      <article class="card"><div class="ico">🕹️</div><h3>Controller</h3><p>Supporto controller tramite la dipendenza pygame, inclusa nel progetto.</p></article>
-      <article class="card"><div class="ico">⚙️</div><h3>Impostazioni</h3><p>Percorsi e preferenze salvati localmente sul computer.</p></article>
-      <article class="card"><div class="ico">🗂️</div><h3>Dati locali</h3><p>Database e impostazioni conservati sul dispositivo Windows dell'utente.</p></article>
-    </div>
-  </div></section>
-  <section id="compatibilita"><div class="wrap">
-    <h2 class="section-title">Compatibilità, senza promesse false.</h2>
-    <p class="sub">GAMEBOX PC è un launcher Windows: non è un emulatore PS5 o Xbox e non garantisce compatibilità universale o FPS specifici.</p>
-    <div class="notice"><strong>Requisiti e limiti importanti</strong><br>
-      • Pensato per Windows.<br>
-      • L'esecuzione degli APK richiede un emulatore Android separato e ADB.<br>
-      • Alcune funzioni dipendono dagli strumenti installati sul PC (ad esempio Android SDK Build-Tools per il rilevamento del nome pacchetto APK).<br>
-      • La prima versione pubblica va ancora testata su un PC Windows reale.
-    </div>
-  </div></section>
-  <section id="download"><div class="wrap">
-    <div class="download">
-      <div><div class="eyebrow">Build Windows</div><h2 style="margin:7px 0 0">Ottieni GAMEBOX PC</h2>
-        <p>La build attuale è pubblicata come artifact GitHub Actions. Gli artifact possono scadere: controlla la pagina Actions del progetto per trovare la build più recente.</p></div>
-      <a class="btn primary" href="https://github.com/misterbeargabry-ship-it/Launcher-box-game-/actions" target="_blank" rel="noopener">Apri download GitHub ↗</a>
-    </div>
-  </div></section>
-</main>
-<footer><div class="wrap">© <span id="year"></span> GAMEBOX PC · Progetto indipendente. Marchi e giochi appartengono ai rispettivi proprietari.</div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+
+    <section id="funzioni">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Un unico spazio per il gaming</h2>
+          <p class="sub">Una base semplice, pronta per essere personalizzata con le funzioni reali del tuo launcher.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">🕹️</div><h3>Libreria giochi</h3><p>Organizza i collegamenti ai giochi che possiedi e ai relativi strumenti di avvio.</p></article>
+          <article class="card"><div class="card-icon">⚙️</div><h3>Impostazioni</h3><p>Raccogli in un solo posto le preferenze e le configurazioni del progetto.</p></article>
+          <article class="card"><div class="card-icon">🖥️</div><h3>Per PC Windows</h3><p>La pagina è compatibile con smartphone, tablet e computer. Il launcher EXE richiede Windows.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="download">
+          <div>
+            <div class="eyebrow">Area download</div>
+            <h2>Scarica GAMEBOX</h2>
+            <p>Il collegamento al file Windows verrà inserito qui dopo aver caricato l'ultima versione.</p>
+          </div>
+          <!-- Sostituisci # con il link diretto all'EXE o allo ZIP pubblicato su GitHub Releases. -->
+          <a class="btn btn-primary" href="#download" aria-label="Download non ancora configurato">Download in arrivo</a>
+        </div>
+        <p class="notice">Nota: questa pagina non contiene giochi, emulatori o file di terze parti. Inserisci solo download che hai il diritto di distribuire.</p>
+      </div>
+    </section>
+
+    <section id="info">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Informazioni</h2>
+          <p class="sub">GAMEBOX è un progetto indipendente. I marchi di terze parti appartengono ai rispettivi proprietari.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> GAMEBOX. Tutti i diritti riservati.</div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
